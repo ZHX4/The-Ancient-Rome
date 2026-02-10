@@ -1,4 +1,5 @@
 import romanForum from "@/assets/roman-forum.jpg";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const timeline = [
   {
@@ -24,25 +25,31 @@ const timeline = [
 ];
 
 const HistorySection = () => {
+  const sectionRef = useScrollAnimation();
+
   return (
-    <section id="history" className="relative py-32 px-6 lg:px-16">
+    <section id="history" ref={sectionRef} className="relative py-32 px-6 lg:px-16">
       {/* Background image with overlay */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <img
           src={romanForum}
           alt="Roman Forum ruins"
           className="w-full h-full object-cover opacity-15"
           loading="lazy"
+          data-parallax="-0.15"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-background" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="text-center mb-20">
-          <p className="text-primary/70 tracking-[0.3em] uppercase text-sm mb-4">
+          <p
+            data-gsap="fade-up"
+            className="text-primary/70 tracking-[0.3em] uppercase text-sm mb-4"
+          >
             Through the Ages
           </p>
-          <h2 className="text-4xl md:text-6xl font-display font-bold text-foreground">
+          <h2 data-gsap="fade-up" data-gsap-delay="0.1" className="text-4xl md:text-6xl font-display font-bold text-foreground">
             A Thousand Years
             <br />
             <span className="text-gold-gradient italic">of History</span>
@@ -52,7 +59,11 @@ const HistorySection = () => {
         {/* Timeline */}
         <div className="relative">
           {/* Vertical line */}
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/30 to-transparent" />
+          <div
+            data-gsap="line-grow"
+            data-gsap-duration="1.5"
+            className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/30 to-transparent"
+          />
 
           <div className="space-y-16">
             {timeline.map((item, i) => (
@@ -67,6 +78,8 @@ const HistorySection = () => {
 
                 {/* Content card */}
                 <div
+                  data-gsap={i % 2 === 0 ? "fade-right" : "fade-left"}
+                  data-gsap-delay={`${i * 0.1}`}
                   className={`ml-16 md:ml-0 md:w-[calc(50%-2rem)] glass rounded-2xl p-8 gold-border-glow ${
                     i % 2 === 0 ? "md:mr-auto md:pr-12" : "md:ml-auto md:pl-12"
                   }`}
